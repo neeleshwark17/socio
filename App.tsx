@@ -1,20 +1,18 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import React from 'react';
+import { ExpoRoot } from 'expo-router';
+import { useThemeStore } from './store/themeStore';
 
+/**
+ * ENTRY POINT
+ * This is the root component of the application.
+ * It initializes the Expo Router context.
+ * 
+ * NOTE: The visual Home Page you see is driven by app/(tabs)/index.tsx.
+ * The navigation structure is defined in app/_layout.tsx and app/(tabs)/_layout.tsx.
+ */
 export default function App() {
-  return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
-  );
-}
+  // @ts-ignore
+  const ctx = require.context('./app');
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
+  return <ExpoRoot context={ctx} />;
+}
