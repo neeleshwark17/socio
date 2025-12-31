@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
-import { Stack } from "expo-router";
+import { Stack, useRouter, useSegments } from "expo-router";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import * as SplashScreen from "expo-splash-screen";
-import { View, Image, StyleSheet, StatusBar } from "react-native";
+import { LinearGradient } from "expo-linear-gradient";
 import { useAuthStore } from "../store/authStore";
 import { useThemeStore } from "../store/themeStore";
+import CustomSplashScreen from "../components/CustomSplashScreen";
 
 // Keep the native splash screen visible while we fetch resources
 SplashScreen.preventAutoHideAsync();
@@ -14,78 +15,75 @@ const queryClient = new QueryClient();
 export default function RootLayout() {
   const loadToken = useAuthStore((state) => state.loadToken);
   const { colorScheme } = useThemeStore();
-  const [appIsReady, setAppIsReady] = useState(false);
-  const [showSplash, setShowSplash] = useState(true);
+  const [showCustomSplash, setShowCustomSplash] = useState(true);
 
-  // 1. Prepare App (Load Token) and Hide Native Splash
+  // Load token and initialize app
   useEffect(() => {
     async function prepare() {
       try {
+        // Hide native splash immediately
+        await SplashScreen.hideAsync();
         await loadToken();
       } catch (e) {
         console.warn("Prepare error:", e);
-      } finally {
-        setAppIsReady(true);
       }
     }
     prepare();
   }, []);
 
-  // 2. Handle JS Splash Sequence
+  // Auth Navigation Guard and Splash Hiding
+  const { isAuthenticated, isLoading: isAuthLoading } = useAuthStore();
+  const segments = useSegments();
+  const router = useRouter();
+
   useEffect(() => {
-    async function handleSplash() {
-      if (appIsReady) {
-        // App is ready. Hide Native Splash immediately to show JS Splash.
-        await SplashScreen.hideAsync();
+    if (isAuthLoading) return;
 
-        // Keep JS Splash visible for 2 seconds
-        await new Promise((resolve) => setTimeout(resolve, 2000));
+    const inAuthGroup = segments[0] === "(auth)";
 
-        // Unmount JS Splash to reveal app
-        setShowSplash(false);
-      }
+    if (!isAuthenticated && !inAuthGroup) {
+      // If not authenticated and not in an auth screen, redirect to login
+      router.replace("/(auth)/welcome");
+    } else if (isAuthenticated && inAuthGroup) {
+      // If authenticated and in an auth screen, redirect to home
+      router.replace("/(tabs)");
     }
+  }, [isAuthenticated, segments, isAuthLoading]);
 
-    handleSplash();
-  }, [appIsReady]);
-
-  // Return the custom splash screen while loading or during the 2s timer
-  if (showSplash) {
-    return (
-      <View style={styles.splashContainer}>
-        <StatusBar barStyle="light-content" backgroundColor="#0b0536" />
-        <Image
-          source={require("../assets/splash-screen-final.png")}
-          style={styles.splashImage}
-          resizeMode="contain"
-        />
-      </View>
-    );
+  // Show custom splash screen
+  if (showCustomSplash) {
+    return <CustomSplashScreen onFinish={() => setShowCustomSplash(false)} />;
   }
 
   return (
     <QueryClientProvider client={queryClient}>
-      <Stack screenOptions={{ headerShown: false }}>
-        <Stack.Screen name="(auth)" />
-        <Stack.Screen name="(onboarding)" />
-        <Stack.Screen name="(tabs)" />
-        <Stack.Screen name="notifications" />
-        <Stack.Screen name="create-post" options={{ presentation: "modal" }} />
-        <Stack.Screen name="profile" options={{ presentation: "modal" }} />
-      </Stack>
+      <LinearGradient
+        colors={
+          colorScheme === "dark"
+            ? ["#0F172A", "#0F172A"]
+            : ["#E0F2FE", "#F0FDFA", "#FDF2F8"]
+        }
+        style={{ flex: 1 }}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1, y: 1 }}
+      >
+        <Stack
+          screenOptions={{
+            headerShown: false,
+            contentStyle: { backgroundColor: "transparent" },
+          }}
+        >
+          <Stack.Screen name="(auth)" />
+          <Stack.Screen name="(onboarding)" />
+          <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="notifications" />
+          <Stack.Screen
+            name="create-post"
+            options={{ presentation: "modal" }}
+          />
+          <Stack.Screen name="profile" options={{ presentation: "modal" }} />
+        </Stack>
+      </LinearGradient>
     </QueryClientProvider>
   );
 }
-
-const styles = StyleSheet.create({
-  splashContainer: {
-    flex: 1,
-    backgroundColor: "#1f0d48",
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  splashImage: {
-    width: 200,
-    height: 200,
-  },
-});

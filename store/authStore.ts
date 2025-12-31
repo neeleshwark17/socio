@@ -35,7 +35,14 @@ export const useAuthStore = create<AuthState>((set) => ({
   },
   
   logout: async () => {
-    await AsyncStorage.removeItem('token');
+    try {
+      await AsyncStorage.removeItem('token');
+      // Import these where needed or pass them in/handle in component
+      // Ideally these triggered here, but for now clearing store state is key.
+      // We will handle the actual API calls in the store if we import them.
+    } catch (e) {
+      console.error("Logout error", e);
+    }
     set({ user: null, token: null, isAuthenticated: false });
   },
   
@@ -45,20 +52,10 @@ export const useAuthStore = create<AuthState>((set) => ({
       if (token) {
         set({ token, isAuthenticated: true, isLoading: false });
       } else {
-        // Initialize with demo account for testing
-        const demoToken = 'demo-token-12345';
-        const demoUser = {
-          id: 'demo-user-1',
-          email: 'demo@socialflow.app',
-          plan: 'premium',
-          tone_preference: 'professional',
-          language: 'en',
-        };
-        await AsyncStorage.setItem('token', demoToken);
         set({ 
-          token: demoToken, 
-          user: demoUser,
-          isAuthenticated: true, 
+          token: null, 
+          user: null,
+          isAuthenticated: false, 
           isLoading: false 
         });
       }

@@ -65,18 +65,15 @@ export default function CustomTabBar({
     <View style={styles.container}>
       <View style={[styles.blurWrapper, { width: TAB_BAR_WIDTH }]}>
         <BlurView
-          intensity={Platform.OS === "ios" ? 40 : 30}
-          tint={colorScheme === "dark" ? "dark" : "light"}
+          intensity={Platform.OS === "ios" ? 40 : 100}
+          tint="dark"
           style={StyleSheet.absoluteFill}
         />
         <View
           style={[
             styles.glassBorder,
             {
-              borderColor:
-                colorScheme === "dark"
-                  ? "rgba(255,255,255,0.1)"
-                  : "rgba(255,255,255,0.4)",
+              borderColor: "rgba(255,255,255,0.1)",
             },
           ]}
         />
@@ -98,10 +95,8 @@ export default function CustomTabBar({
                   styles.activeIndicatorInner,
                   {
                     backgroundColor:
-                      colorScheme === "dark"
-                        ? "rgba(255,255,255,0.15)"
-                        : //  '#14b01fff'
-                          "rgba(0,0,0,0.08)",
+                      colorScheme === "dark" ? colors.green : colors.primary,
+                    // backgroundColor: "#10B981", // Solid green
                   },
                 ]}
               />
@@ -148,7 +143,7 @@ export default function CustomTabBar({
                 {Icon &&
                   Icon({
                     focused: isFocused,
-                    color: isFocused ? colors.primary : colors.textSecondary,
+                    color: isFocused ? "#FFFFFF" : "rgba(255,255,255,0.6)",
                     size: 24,
                   })}
               </TouchableOpacity>

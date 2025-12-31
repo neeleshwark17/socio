@@ -2,28 +2,41 @@
   "expo": {
     "name": "Socio",
     "slug": "socio",
+    "scheme": "socio",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
+    "icon": "./assets/icon-app-blank.png",
     "userInterfaceStyle": "automatic",
     "splash": {
-      "image": "./assets/splash-screen-final.png",
+      "image": "./assets/icon-app-blank.png",
       "resizeMode": "contain",
-      "backgroundColor": "#0b0536"
+      "backgroundColor": "#ffffff"
     },
+    "plugins": [
+      "expo-router",
+      "expo-splash-screen"
+    ],
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.binary.socio",
+      "icon": "./assets/icon-app-blank.png",
+      "googleServicesFile": "./GoogleService-Info.plist",
+      "usesAppleSignIn": true,
+      "entitlements": {
+        "com.apple.developer.applesignin": ["Default"]
+      }
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
+        "foregroundImage": "./assets/icon-app-blank.png",
         "backgroundColor": "#ffffff"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.binary.socio"
     },
     "web": {
-      "favicon": "./assets/favicon.png"
+      "favicon": "./assets/icon-app-blank.png"
     }
   }
 }

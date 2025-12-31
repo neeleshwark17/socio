@@ -18,6 +18,27 @@ npm run ios
 npm run android
 ```
 
+### iOS Simulator (Alternative Method)
+
+If you encounter code signing issues, you can build and run on the iOS simulator directly:
+
+```bash
+# Build for iOS simulator
+xcodebuild -workspace ios/socio.xcworkspace -scheme Socio -configuration Debug -sdk iphonesimulator -derivedDataPath ios/build
+
+# Install on simulator (replace "iPhone 17 Pro" with your simulator name)
+xcrun simctl install "iPhone 17 Pro" ios/build/Build/Products/Debug-iphonesimulator/Socio.app
+
+# Launch the app
+xcrun simctl launch "iPhone 17 Pro" com.binary.socio
+```
+
+To list available simulators:
+
+```bash
+xcrun simctl list devices available
+```
+
 ## Features
 
 ✅ **Authentication**

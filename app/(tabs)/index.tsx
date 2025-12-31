@@ -63,9 +63,7 @@ export default function HomeScreen() {
               onPress={() => router.push("/profile")}
             >
               <Image
-                source={{
-                  uri: "https://png.pngtree.com/png-clipart/20230927/original/pngtree-man-avatar-image-for-profile-png-image_13001877.png",
-                }}
+                source={require("../../assets/profile.png")}
                 style={styles.avatar}
               />
               <View
@@ -88,26 +86,53 @@ export default function HomeScreen() {
           </View>
           <View style={styles.headerActions}>
             <TouchableOpacity
-              style={[styles.headerIcon, { backgroundColor: colors.card }]}
+              style={[
+                styles.headerIcon,
+                {
+                  backgroundColor:
+                    colorScheme === "dark" ? colors.green : colors.primary,
+                  elevation: 5,
+                  shadowOpacity: 0.5,
+                  boxShadow: "0px 4px 4px rgba(0, 0, 0, 0.1)",
+                },
+              ]}
               onPress={() => router.push("/settings")}
             >
-              <Ionicons name="settings-outline" size={20} color={colors.text} />
+              <Ionicons name="settings-outline" size={20} color="#FFFFFF" />
             </TouchableOpacity>
             <TouchableOpacity
-              style={[styles.headerIcon, { backgroundColor: colors.card }]}
+              style={[
+                styles.headerIcon,
+                {
+                  backgroundColor:
+                    colorScheme === "dark" ? colors.green : colors.primary,
+                  elevation: 5,
+                  shadowOpacity: 0.5,
+                  boxShadow: "0px 4px 4px rgba(0, 0, 0, 0.1)",
+                },
+              ]}
               onPress={toggleTheme}
             >
               <Ionicons
                 name={colorScheme === "dark" ? "moon" : "sunny"}
                 size={20}
-                color={colors.text}
+                color="#FFFFFF"
               />
             </TouchableOpacity>
             <TouchableOpacity
-              style={[styles.headerIcon, { backgroundColor: colors.card }]}
+              style={[
+                styles.headerIcon,
+                {
+                  backgroundColor:
+                    colorScheme === "dark" ? colors.green : colors.primary,
+                  elevation: 5,
+                  shadowOpacity: 0.5,
+                  boxShadow: "0px 4px 4px rgba(0, 0, 0, 0.1)",
+                },
+              ]}
               onPress={() => router.push("/notifications")}
             >
-              <Ionicons name="notifications" size={20} color={colors.text} />
+              <Ionicons name="notifications" size={20} color="#FFFFFF" />
               <View style={styles.notificationDot} />
             </TouchableOpacity>
           </View>
@@ -295,7 +320,13 @@ export default function HomeScreen() {
                 </Text>
               </TouchableOpacity>
               <TouchableOpacity
-                style={[styles.postBtn, { backgroundColor: colors.primary }]}
+                style={[
+                  styles.postBtn,
+                  {
+                    backgroundColor:
+                      colorScheme === "dark" ? colors.green : colors.primary,
+                  },
+                ]}
                 onPress={() => Alert.alert("Post", "Publishing...")}
               >
                 <Text style={styles.postBtnText}>Post Now</Text>
@@ -398,7 +429,18 @@ export default function HomeScreen() {
 
       {/* Floating Action Button */}
       <TouchableOpacity
-        style={[styles.fab, { backgroundColor: "#ff0509ff" }]}
+        activeOpacity={0.7}
+        style={[
+          styles.fab,
+          {
+            // backgroundColor: "#ff0509ff"
+            backgroundColor:
+              colorScheme === "dark" ? colors.green : colors.primary,
+            elevation: 5,
+            shadowOpacity: 0.5,
+            boxShadow: "0px 4px 4px rgba(0, 0, 0, 0.1)",
+          },
+        ]}
         onPress={() => router.push("/create-post")}
       >
         <Ionicons name="add" size={28} color="#ffffff" />
